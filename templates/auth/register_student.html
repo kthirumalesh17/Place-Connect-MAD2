@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Student Registration - PlaceConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="auth-card card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="auth-icon student-color mb-3">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">Student Registration</h2>
+                    <p class="text-muted">Create your student account</p>
+                </div>
+
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <h6 class="text-muted text-uppercase small fw-bold mb-3 mt-4">
+                        <i class="bi bi-shield-lock me-1"></i>Account Details
+                    </h6>
+
+                    <div class="form-floating mb-3">
+                        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="Email", id="email") }}
+                        <label for="email">Email Address</label>
+                        {% for error in form.email.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Password", id="password") }}
+                                <label for="password">Password</label>
+                                {% for error in form.password.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Confirm Password", id="confirm_password") }}
+                                <label for="confirm_password">Confirm Password</label>
+                                {% for error in form.confirm_password.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted text-uppercase small fw-bold mb-3 mt-4">
+                        <i class="bi bi-person me-1"></i>Personal Information
+                    </h6>
+
+                    <div class="form-floating mb-3">
+                        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Full Name", id="name") }}
+                        <label for="name">Full Name</label>
+                        {% for error in form.name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.roll_number(class="form-control" + (" is-invalid" if form.roll_number.errors else ""), placeholder="Roll Number", id="roll_number") }}
+                                <label for="roll_number">Roll Number</label>
+                                {% for error in form.roll_number.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.department(class="form-select" + (" is-invalid" if form.department.errors else ""), id="department") }}
+                                <label for="department">Department</label>
+                                {% for error in form.department.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                {{ form.cgpa(class="form-control" + (" is-invalid" if form.cgpa.errors else ""), placeholder="CGPA", id="cgpa", step="0.01") }}
+                                <label for="cgpa">CGPA</label>
+                                {% for error in form.cgpa.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                {{ form.phone(class="form-control" + (" is-invalid" if form.phone.errors else ""), placeholder="Phone", id="phone") }}
+                                <label for="phone">Phone</label>
+                                {% for error in form.phone.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                {{ form.year_of_passing(class="form-control" + (" is-invalid" if form.year_of_passing.errors else ""), placeholder="Year", id="year_of_passing") }}
+                                <label for="year_of_passing">Year of Passing</label>
+                                {% for error in form.year_of_passing.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-3">
+                        <i class="bi bi-person-plus me-1"></i>Create Account
+                    </button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p class="text-muted small mb-0">
+                        Already have an account?
+                        <a href="{{ url_for('auth.login') }}" class="text-decoration-none fw-semibold">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

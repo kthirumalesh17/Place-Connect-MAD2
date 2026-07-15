@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Sign In - PlaceConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="auth-card card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mb-3">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">Welcome Back</h2>
+                    <p class="text-muted">Sign in to your PlaceConnect account</p>
+                </div>
+
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="form-floating mb-3">
+                        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="Email address", id="email") }}
+                        <label for="email"><i class="bi bi-envelope me-1"></i>Email address</label>
+                        {% for error in form.email.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Password", id="password") }}
+                        <label for="password"><i class="bi bi-lock me-1"></i>Password</label>
+                        {% for error in form.password.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+                    </button>
+                </form>
+
+                <div class="text-center">
+                    <p class="text-muted mb-0 small">
+                        Don't have an account?
+                        <a href="{{ url_for('auth.register') }}" class="text-decoration-none fw-semibold">Create one</a>
+                    </p>
+                </div>
+
+                <hr class="my-3">
+                <div class="text-center">
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-shield-lock me-1"></i>
+                        Admin: 22f3002981@ds.study.iitm.ac.in
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

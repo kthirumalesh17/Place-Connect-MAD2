@@ -1,0 +1,404 @@
+/* ==============================
+   PlaceConnect - Custom Styles
+   Bootstrap 5 Overrides & Custom UI
+   ============================== */
+
+/* --- Root Variables --- */
+:root {
+    --pc-primary: #2563eb;
+    --pc-primary-hover: #1d4ed8;
+    --pc-dark: #0f172a;
+    --pc-gray-50: #f8fafc;
+    --pc-gray-100: #f1f5f9;
+    --pc-gray-200: #e2e8f0;
+    --pc-gray-500: #64748b;
+    --pc-gray-700: #334155;
+    --pc-success: #22c55e;
+    --pc-warning: #f59e0b;
+    --pc-danger: #ef4444;
+    --pc-info: #6366f1;
+    --pc-radius: 0.75rem;
+}
+
+/* --- Global --- */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--pc-gray-50);
+    color: var(--pc-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background: #fff;
+    border-bottom: 1px solid var(--pc-gray-200);
+    padding: 0.65rem 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--pc-primary);
+    color: #fff;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.navbar-brand span {
+    color: var(--pc-dark);
+    font-size: 1.15rem;
+}
+
+.nav-link {
+    color: var(--pc-gray-500) !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 0.5rem;
+    transition: all 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--pc-primary) !important;
+    background: rgba(37, 99, 235, 0.06);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--pc-gray-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--pc-gray-500);
+}
+
+/* --- Cards --- */
+.card {
+    border-radius: var(--pc-radius);
+    transition: box-shadow 0.15s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-card .card-body {
+    border-radius: var(--pc-radius);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.stat-icon-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* --- Auth Cards --- */
+.auth-card {
+    border-radius: 1rem;
+}
+
+.auth-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--pc-primary);
+    border-radius: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.auth-icon.student-color {
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--pc-info);
+}
+
+.auth-icon.company-color {
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--pc-success);
+}
+
+/* --- Role Cards (Register page) --- */
+.role-card {
+    border-radius: 1rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+.role-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.role-icon.student-icon {
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--pc-info);
+}
+
+.role-icon.company-icon {
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--pc-success);
+}
+
+/* --- Status Badges --- */
+.badge {
+    font-weight: 500;
+    font-size: 0.75rem;
+    padding: 0.35em 0.7em;
+    border-radius: 0.4rem;
+}
+
+.status-applied {
+    background-color: rgba(99, 102, 241, 0.1);
+    color: #6366f1;
+}
+
+.status-in_progress {
+    background-color: rgba(8, 145, 178, 0.1);
+    color: #0891b2;
+}
+
+.status-shortlisted {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.status-selected {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+.status-rejected {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.status-pending {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.status-approved {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+.status-closed {
+    background-color: rgba(100, 116, 139, 0.1);
+    color: #64748b;
+}
+
+/* --- Tables --- */
+.table {
+    font-size: 0.875rem;
+}
+
+.table thead th {
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--pc-gray-500);
+    border-bottom: 1px solid var(--pc-gray-200);
+    padding: 0.75rem;
+}
+
+.table tbody td {
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(37, 99, 235, 0.02);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--pc-primary);
+    border-color: var(--pc-primary);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--pc-primary-hover);
+    border-color: var(--pc-primary-hover);
+}
+
+.btn-outline-primary {
+    color: var(--pc-primary);
+    border-color: var(--pc-primary);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--pc-primary);
+    border-color: var(--pc-primary);
+}
+
+.btn-sm {
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+}
+
+/* --- Form Controls --- */
+.form-control,
+.form-select {
+    border-radius: 0.5rem;
+    border-color: var(--pc-gray-200);
+    font-size: 0.875rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pc-primary);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12);
+}
+
+.form-floating > label {
+    font-size: 0.875rem;
+    color: var(--pc-gray-500);
+}
+
+.input-group-text {
+    border-radius: 0.5rem 0 0 0.5rem;
+    border-color: var(--pc-gray-200);
+}
+
+/* --- Nav Pills --- */
+.nav-pills .nav-link {
+    color: var(--pc-gray-500) !important;
+    background: var(--pc-gray-100);
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    padding: 0.4rem 1rem !important;
+    font-weight: 500;
+}
+
+.nav-pills .nav-link.active {
+    background: var(--pc-primary) !important;
+    color: #fff !important;
+}
+
+/* --- Alerts --- */
+.alert {
+    border-radius: 0.6rem;
+    font-size: 0.875rem;
+}
+
+/* --- Footer --- */
+footer {
+    background: #fff;
+}
+
+/* --- List Group --- */
+.list-group-item-action:hover {
+    background-color: var(--pc-gray-50);
+}
+
+/* --- Charts --- */
+canvas {
+    max-width: 100%;
+}
+
+/* --- Dropdown --- */
+.dropdown-menu {
+    border-radius: 0.6rem;
+    font-size: 0.875rem;
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    border-radius: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .stat-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+/* --- Vue Router active link --- */
+.nav-link.router-link-active,
+.nav-link.router-link-exact-active {
+    color: var(--pc-primary) !important;
+    background: rgba(37, 99, 235, 0.06);
+}
+
+/* --- Status badges used in Vue components --- */
+.status-applied      { background-color: rgba(99,102,241,0.12); color: #6366f1; }
+.status-in_progress  { background-color: rgba(8,145,178,0.12);  color: #0891b2; }
+.status-shortlisted  { background-color: rgba(245,158,11,0.12); color: #d97706; }
+.status-selected     { background-color: rgba(34,197,94,0.12);  color: #16a34a; }
+.status-rejected     { background-color: rgba(239,68,68,0.12);  color: #dc2626; }
+.status-pending      { background-color: rgba(245,158,11,0.12); color: #d97706; }
+.status-approved     { background-color: rgba(34,197,94,0.12);  color: #16a34a; }
+.status-closed       { background-color: rgba(100,116,139,0.12);color: #64748b; }
+
+/* --- Vue SPA layout fix: footer sticks to bottom --- */
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+#app > div {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+#app main {
+    flex: 1;
+}

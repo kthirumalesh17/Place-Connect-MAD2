@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Company Registration - PlaceConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="auth-card card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="auth-icon company-color mb-3">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">Company Registration</h2>
+                    <p class="text-muted">Register your company for campus recruitment</p>
+                </div>
+
+                <div class="alert alert-info border-0 small" role="alert">
+                    <i class="bi bi-info-circle me-1"></i>
+                    After registration, your account will be reviewed by the admin before you can log in.
+                </div>
+
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <h6 class="text-muted text-uppercase small fw-bold mb-3 mt-4">
+                        <i class="bi bi-shield-lock me-1"></i>Account Details
+                    </h6>
+
+                    <div class="form-floating mb-3">
+                        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="Email", id="email") }}
+                        <label for="email">Email Address</label>
+                        {% for error in form.email.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Password", id="password") }}
+                                <label for="password">Password</label>
+                                {% for error in form.password.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Confirm Password", id="confirm_password") }}
+                                <label for="confirm_password">Confirm Password</label>
+                                {% for error in form.confirm_password.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted text-uppercase small fw-bold mb-3 mt-4">
+                        <i class="bi bi-building me-1"></i>Company Information
+                    </h6>
+
+                    <div class="form-floating mb-3">
+                        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Company Name", id="name") }}
+                        <label for="name">Company Name</label>
+                        {% for error in form.name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else ""), placeholder="Description", id="description", style="height: 100px") }}
+                        <label for="description">Company Description (optional)</label>
+                        {% for error in form.description.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.website(class="form-control" + (" is-invalid" if form.website.errors else ""), placeholder="Website", id="website") }}
+                        <label for="website">Website (optional)</label>
+                        {% for error in form.website.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <h6 class="text-muted text-uppercase small fw-bold mb-3 mt-4">
+                        <i class="bi bi-person-lines-fill me-1"></i>HR Contact Details
+                    </h6>
+
+                    <div class="form-floating mb-3">
+                        {{ form.hr_name(class="form-control" + (" is-invalid" if form.hr_name.errors else ""), placeholder="HR Name", id="hr_name") }}
+                        <label for="hr_name">HR Contact Name</label>
+                        {% for error in form.hr_name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.hr_email(class="form-control" + (" is-invalid" if form.hr_email.errors else ""), placeholder="HR Email", id="hr_email") }}
+                                <label for="hr_email">HR Email</label>
+                                {% for error in form.hr_email.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.hr_phone(class="form-control" + (" is-invalid" if form.hr_phone.errors else ""), placeholder="HR Phone", id="hr_phone") }}
+                                <label for="hr_phone">HR Phone</label>
+                                {% for error in form.hr_phone.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-3">
+                        <i class="bi bi-building-add me-1"></i>Submit Registration
+                    </button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p class="text-muted small mb-0">
+                        Already have an account?
+                        <a href="{{ url_for('auth.login') }}" class="text-decoration-none fw-semibold">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

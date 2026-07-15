@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Manage Drives - PlaceConnect{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Placement Drives</h2>
+        <p class="text-muted mb-0">Approve and manage placement drives</p>
+    </div>
+</div>
+
+<!-- Filter Tabs -->
+<ul class="nav nav-pills mb-4 gap-2">
+    <li class="nav-item">
+        <a class="nav-link {{ 'active' if status_filter == 'all' }}" href="{{ url_for('admin.drives', status='all') }}">All</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {{ 'active' if status_filter == 'pending' }}" href="{{ url_for('admin.drives', status='pending') }}">Pending</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {{ 'active' if status_filter == 'approved' }}" href="{{ url_for('admin.drives', status='approved') }}">Approved</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {{ 'active' if status_filter == 'closed' }}" href="{{ url_for('admin.drives', status='closed') }}">Closed</a>
+    </li>
+</ul>
+
+<div class="row g-3">
+    {% for drive in drives %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="badge status-{{ drive.status }}">{{ drive.status|capitalize }}</span>
+                    <span class="badge bg-light text-dark">
+                        <i class="bi bi-people me-1"></i>{{ drive.app_count }} applicants
+                    </span>
+                </div>
+                <h5 class="fw-bold mb-1">{{ drive.job_title }}</h5>
+                <p class="text-muted small mb-2">
+                    <i class="bi bi-building me-1"></i>{{ drive.company_name }}
+                </p>
+                <div class="d-flex gap-3 mb-3">
+                    <span class="small">
+                        <i class="bi bi-currency-rupee text-success"></i>
+                        <strong>{{ drive.package_lpa }} LPA</strong>
+                    </span>
+                    <span class="small text-muted">
+                        <i class="bi bi-calendar me-1"></i>
+                        {{ drive.application_deadline or 'No deadline' }}
+                    </span>
+                </div>
+                {% if drive.job_description %}
+                <p class="text-muted small mb-3">{{ drive.job_description[:100] }}{{ '...' if drive.job_description|length > 100 }}</p>
+                {% endif %}
+
+                <button type="button" class="btn btn-outline-secondary btn-sm w-100 mb-2" 
+                        data-bs-toggle="modal" data-bs-target="#driveModal{{ drive.id }}">
+                    <i class="bi bi-eye me-1"></i>View Details
+                </button>
+
+                {% if drive.status == 'pending' %}
+                <div class="d-flex gap-2">
+                    <form method="POST" action="{{ url_for('admin.approve_drive', drive_id=drive.id) }}" class="flex-fill">
+                        <button type="submit" class="btn btn-success btn-sm w-100">
+                            <i class="bi bi-check-lg me-1"></i>Approve
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin.reject_drive', drive_id=drive.id) }}" class="flex-fill">
+                        <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                            <i class="bi bi-x-lg me-1"></i>Reject
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Drive Detail Modal -->
+    <div class="modal fade" id="driveModal{{ drive.id }}" tabindex="-1" aria-labelledby="driveModalLabel{{ drive.id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge bg-primary-subtle text-primary">
+                                <i class="bi bi-building me-1"></i>{{ drive.company_name }}
+                            </span>
+                            <span class="badge status-{{ drive.status }}">{{ drive.status|capitalize }}</span>
+                        </div>
+                        <h4 class="modal-title fw-bold" id="driveModalLabel{{ drive.id }}">{{ drive.job_title }}</h4>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-2">
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-4">
+                            <div class="d-flex align-items-center gap-2 p-2 rounded" style="background: var(--pc-gray-50);">
+                                <i class="bi bi-currency-rupee text-success fs-5"></i>
+                                <div>
+                                    <small class="text-muted d-block">Package</small>
+                                    <strong>{{ drive.package_lpa }} LPA</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="d-flex align-items-center gap-2 p-2 rounded" style="background: var(--pc-gray-50);">
+                                <i class="bi bi-calendar-event text-primary fs-5"></i>
+                                <div>
+                                    <small class="text-muted d-block">Deadline</small>
+                                    <strong>{{ drive.application_deadline or 'No deadline' }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="d-flex align-items-center gap-2 p-2 rounded" style="background: var(--pc-gray-50);">
+                                <i class="bi bi-people text-info fs-5"></i>
+                                <div>
+                                    <small class="text-muted d-block">Applicants</small>
+                                    <strong>{{ drive.app_count }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if drive.job_description %}
+                    <div class="mb-3">
+                        <h6 class="fw-bold text-uppercase small text-muted mb-2">
+                            <i class="bi bi-file-text me-1"></i>Job Description
+                        </h6>
+                        <p class="mb-0" style="white-space: pre-line;">{{ drive.job_description }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if drive.eligibility_criteria %}
+                    <div class="mb-3">
+                        <h6 class="fw-bold text-uppercase small text-muted mb-2">
+                            <i class="bi bi-check2-square me-1"></i>Eligibility Criteria
+                        </h6>
+                        <p class="mb-0" style="white-space: pre-line;">{{ drive.eligibility_criteria }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="text-center text-muted py-5">
+            <i class="bi bi-briefcase display-4 d-block mb-3"></i>
+            No placement drives found.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

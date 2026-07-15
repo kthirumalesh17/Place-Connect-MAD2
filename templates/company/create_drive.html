@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Create' }} Drive - PlaceConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="mb-4">
+            <a href="{{ url_for('company.drives') }}" class="text-decoration-none text-muted small">
+                <i class="bi bi-arrow-left me-1"></i>Back to Drives
+            </a>
+            <h2 class="fw-bold mb-1 mt-2">{{ 'Edit' if editing else 'Create New' }} Placement Drive</h2>
+            <p class="text-muted mb-0">
+                {% if editing %}
+                    Update the details of your placement drive
+                {% else %}
+                    Fill in the details for your new recruitment drive
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="form-floating mb-3">
+                        {{ form.job_title(class="form-control" + (" is-invalid" if form.job_title.errors else ""), placeholder="Job Title", id="job_title") }}
+                        <label for="job_title">Job Title</label>
+                        {% for error in form.job_title.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.job_description(class="form-control" + (" is-invalid" if form.job_description.errors else ""), placeholder="Description", id="job_description", style="height: 140px") }}
+                        <label for="job_description">Job Description</label>
+                        {% for error in form.job_description.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.package_lpa(class="form-control" + (" is-invalid" if form.package_lpa.errors else ""), placeholder="Package", id="package_lpa", step="0.5") }}
+                                <label for="package_lpa">Package (LPA)</label>
+                                {% for error in form.package_lpa.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.application_deadline(class="form-control" + (" is-invalid" if form.application_deadline.errors else ""), id="application_deadline", type="date") }}
+                                <label for="application_deadline">Application Deadline</label>
+                                {% for error in form.application_deadline.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.eligibility_criteria(class="form-control" + (" is-invalid" if form.eligibility_criteria.errors else ""), placeholder="Criteria", id="eligibility_criteria", style="height: 80px") }}
+                        <label for="eligibility_criteria">Eligibility Criteria (optional)</label>
+                        {% for error in form.eligibility_criteria.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Structured Eligibility Fields -->
+                    <div class="alert alert-info small mb-3">
+                        <strong>Structured Eligibility:</strong> Use the fields below for automatic eligibility checking
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" name="eligible_departments" placeholder="Departments" id="eligible_departments" value="{{ request.form.get('eligible_departments', 'All') }}">
+                                <label for="eligible_departments">Eligible Departments</label>
+                                <small class="text-muted d-block mt-1">e.g., CSE, ECE, ME (comma-separated)</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" name="min_cgpa" placeholder="Min CGPA" id="min_cgpa" step="0.1" min="0" max="10" value="{{ request.form.get('min_cgpa', '0.0') }}">
+                                <label for="min_cgpa">Minimum CGPA</label>
+                                <small class="text-muted d-block mt-1">Leave as 0 for no limit</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input type="text" class="form-control" name="eligible_year" placeholder="Eligible Year" id="eligible_year" value="{{ request.form.get('eligible_year', 'All') }}">
+                        <label for="eligible_year">Eligible Passing Year</label>
+                        <small class="text-muted d-block mt-1">e.g., 2024, 2025 (comma-separated) or 'All'</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <i class="bi bi-{{ 'check-lg' if editing else 'plus-lg' }} me-1"></i>
+                        {{ 'Update' if editing else 'Create' }} Drive
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

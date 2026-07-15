@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}My Profile - PlaceConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="mb-4">
+            <h2 class="fw-bold mb-1">My Profile</h2>
+            <p class="text-muted mb-0">Update your personal and academic details</p>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST" enctype="multipart/form-data" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="form-floating mb-3">
+                        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Name", id="name") }}
+                        <label for="name">Full Name</label>
+                        {% for error in form.name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.roll_number(class="form-control" + (" is-invalid" if form.roll_number.errors else ""), placeholder="Roll Number", id="roll_number") }}
+                                <label for="roll_number">Roll Number</label>
+                                {% for error in form.roll_number.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                {{ form.department(class="form-select" + (" is-invalid" if form.department.errors else ""), id="department") }}
+                                <label for="department">Department</label>
+                                {% for error in form.department.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                {{ form.cgpa(class="form-control" + (" is-invalid" if form.cgpa.errors else ""), placeholder="CGPA", id="cgpa", step="0.01") }}
+                                <label for="cgpa">CGPA</label>
+                                {% for error in form.cgpa.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                {{ form.phone(class="form-control" + (" is-invalid" if form.phone.errors else ""), placeholder="Phone", id="phone") }}
+                                <label for="phone">Phone</label>
+                                {% for error in form.phone.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                {{ form.year_of_passing(class="form-control" + (" is-invalid" if form.year_of_passing.errors else ""), placeholder="Year", id="year_of_passing") }}
+                                <label for="year_of_passing">Year of Passing</label>
+                                {% for error in form.year_of_passing.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="resume" class="form-label fw-medium small">
+                            <i class="bi bi-file-earmark-pdf me-1"></i>Resume
+                        </label>
+                        {{ form.resume(class="form-control" + (" is-invalid" if form.resume.errors else ""), id="resume") }}
+                        {% for error in form.resume.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                        {% if student.resume_path %}
+                        <div class="mt-2">
+                            <a href="{{ url_for('static', filename=student.resume_path) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-file-earmark-pdf me-1"></i>View Current Resume
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <i class="bi bi-check-lg me-1"></i>Update Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
